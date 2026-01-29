@@ -200,7 +200,7 @@ function checkValidation() {
 
 <template>
   <div class="h-full w-full">
-    <TopBar></TopBar>
+    <TopBar @file-opened="inputData = $event" />
     <ResizablePanelGroup
       direction="horizontal"
       class="border w-full"
