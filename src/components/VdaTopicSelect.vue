@@ -28,6 +28,8 @@ defineEmits<{
         <SelectItem value="instantActions"> Instant Actions </SelectItem>
         <SelectItem value="factsheet"> Factsheet </SelectItem>
         <SelectItem value="visualization"> Visualization </SelectItem>
+        <SelectItem value="response"> Response </SelectItem>
+        <SelectItem value="zoneSet"> Zone Set </SelectItem>
       </SelectGroup>
     </SelectContent>
   </Select>

@@ -32,16 +32,20 @@ enum vdaTopicsEnum {
   INSTANT_ACTIONS = 'instantActions',
   CONNECTION = 'connection',
   FACTSHEET = 'factsheet',
+  RESPONSE = 'response',
+  ZONE_SET = 'zoneSet',
 }
 enum vdaVersionsEnum {
   V1_1_0 = 'v1_1_0',
   V2_0_0 = 'v2_0_0',
   V2_1_0 = 'v2_1_0',
+  V3_0_0 = 'v3_0_0',
 }
 type vdaVersions =
   | vdaVersionsEnum.V1_1_0
   | vdaVersionsEnum.V2_0_0
-  | vdaVersionsEnum.V2_1_0;
+  | vdaVersionsEnum.V2_1_0
+  | vdaVersionsEnum.V3_0_0;
 
 type vdaTopics =
   | vdaTopicsEnum.AUTO
@@ -51,7 +55,9 @@ type vdaTopics =
   | 'order'
   | 'instantActions'
   | 'connection'
-  | 'factsheet';
+  | 'factsheet'
+  | 'response'
+  | 'zoneSet';
 
 const inputData = ref('');
 const parsedData = ref(null);
@@ -73,6 +79,8 @@ function detectVersion(parsedJson: any): vdaVersions | undefined {
       return vdaVersionsEnum.V2_0_0;
     case '2.1.0':
       return vdaVersionsEnum.V2_1_0;
+    case '3.0.0':
+      return vdaVersionsEnum.V3_0_0;
     default:
       throw new Error(`Unsupported version: ${parsedJson.version}`);
   }
@@ -92,6 +100,10 @@ function detectTopic(parsedJson: any): vdaTopics | undefined {
     return vdaTopicsEnum.CONNECTION;
   } else if ('factsheet' in parsedJson) {
     return vdaTopicsEnum.FACTSHEET;
+  } else if ('responses' in parsedJson && Array.isArray(parsedJson.responses)) {
+    return vdaTopicsEnum.RESPONSE;
+  } else if ('zoneSetId' in parsedJson && 'zones' in parsedJson) {
+    return vdaTopicsEnum.ZONE_SET;
   } else {
     throw new Error('Unsupported topic');
   }

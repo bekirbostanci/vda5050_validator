@@ -1,6 +1,6 @@
 # VDA5050 Message Validator
 
-This is a Vue 3 application designed to validate **VDA5050** messages across different versions (1.1, 2.0, and 2.1). The app supports multiple topics and provides detailed feedback on validation errors, including missing fields, incorrect types, and schema violations.
+This is a Vue 3 application designed to validate **VDA5050** messages across different versions (1.1, 2.0, 2.1, and 3.0). The app supports multiple topics and provides detailed feedback on validation errors, including missing fields, incorrect types, and schema violations.
 ![VDA5050 Message Validator](docs/1.png)
 
 ---
@@ -13,6 +13,7 @@ This is a Vue 3 application designed to validate **VDA5050** messages across dif
   - **1.1**
   - **2.0**
   - **2.1**
+  - **3.0** (in development; schemas are included and usable)
 - **Detailed Error Reporting**: Displays errors with:
   - Path to the incorrect field
   - Reason for validation failure (e.g., missing property, incorrect type)
@@ -90,6 +91,8 @@ Follow these steps to set up the project locally:
 - **factsheet**
 - **connection**
 - **visualization**
+- **response** (3.0)
+- **zone set** (3.0)
 
 The app allows users to select topics explicitly or automatically detect them.
 
